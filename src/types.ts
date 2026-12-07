@@ -204,3 +204,45 @@ export interface AdminMatchDetail {
   createdBy: string | null;
   players: AdminMatchPlayer[];
 }
+
+// GET /admin/builds: final builds of players (not bots) in finished matches without cheats.
+export interface BuildPartStats {
+  id: string;
+  builds: number;
+  wins: number;
+  pickRate: number;
+  winRate: number;
+}
+
+export interface SpellRankStats {
+  rank: number;
+  builds: number;
+  wins: number;
+  winRate: number;
+}
+
+export interface SpellStats extends BuildPartStats {
+  avgRank: number;
+  ranks: SpellRankStats[];
+}
+
+export interface ModSpellStats {
+  spellId: string;
+  builds: number;
+  wins: number;
+  winRate: number;
+}
+
+export interface ModStats extends BuildPartStats {
+  spells: ModSpellStats[];
+}
+
+export interface AdminBuilds {
+  days: number | null;
+  hero: string | null;
+  builds: number;
+  withoutBuild: number;
+  items: BuildPartStats[];
+  spells: SpellStats[];
+  mods: ModStats[];
+}
