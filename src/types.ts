@@ -157,3 +157,92 @@ export interface AdminHeroes {
   matches: number;
   heroes: AdminHeroStats[];
 }
+
+// Final build. Item ids are the game's asset names ("IronBlade", "Spell_Fireball", "Mod_Volley"); "" = empty slot.
+export interface SpellBuild {
+  id: string;
+  mods: string[];
+  rank: number;
+}
+
+export interface PlayerBuild {
+  items: string[];
+  spells: SpellBuild[];
+}
+
+// `hasDetails` is false for matches recorded before damage and builds were tracked.
+export interface AdminMatchPlayer {
+  slot: number;
+  team: string;
+  heroId: string;
+  isBot: boolean;
+  accountId: string | null;
+  username: string | null;
+  level: number;
+  kills: number;
+  deaths: number;
+  assists: number;
+  creepScore: number;
+  hasDetails: boolean;
+  heroDamage: number;
+  totalDamage: number;
+  damageTaken: number;
+  build: PlayerBuild;
+}
+
+export interface AdminMatchDetail {
+  matchId: string;
+  mode: string;
+  mapLayout: string;
+  source: MatchSource;
+  startedAt: string;
+  endedAt: string | null;
+  durationSeconds: number;
+  winnerTeam: string;
+  cheatsUsed: boolean;
+  createdById: string | null;
+  createdBy: string | null;
+  players: AdminMatchPlayer[];
+}
+
+// GET /admin/builds: final builds of players (not bots) in finished matches without cheats.
+export interface BuildPartStats {
+  id: string;
+  builds: number;
+  wins: number;
+  pickRate: number;
+  winRate: number;
+}
+
+export interface SpellRankStats {
+  rank: number;
+  builds: number;
+  wins: number;
+  winRate: number;
+}
+
+export interface SpellStats extends BuildPartStats {
+  avgRank: number;
+  ranks: SpellRankStats[];
+}
+
+export interface ModSpellStats {
+  spellId: string;
+  builds: number;
+  wins: number;
+  winRate: number;
+}
+
+export interface ModStats extends BuildPartStats {
+  spells: ModSpellStats[];
+}
+
+export interface AdminBuilds {
+  days: number | null;
+  hero: string | null;
+  builds: number;
+  withoutBuild: number;
+  items: BuildPartStats[];
+  spells: SpellStats[];
+  mods: ModStats[];
+}
