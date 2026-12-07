@@ -4,6 +4,7 @@ import {
   type Icon,
 } from '@tabler/icons-react';
 import { useAuth } from '../auth';
+import { ThemeSwitch } from './ThemeSwitch';
 
 interface NavEntry {
   to: string;
@@ -42,6 +43,7 @@ export function Layout() {
         ))}
         <div className="sidebar-footer">
           <span className="logged-in">Logged in as <strong>{profile?.username}</strong></span>
+          <ThemeSwitch />
           <button type="button" onClick={() => void logout()}>Log out</button>
         </div>
       </nav>

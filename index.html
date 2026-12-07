@@ -5,6 +5,16 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <title>MOBA Backoffice</title>
+    <script>
+      // Apply the saved theme before the first paint, so dark mode doesn't flash white.
+      // src/theme.ts uses the same key and takes over once the app runs.
+      (function () {
+        var saved = null;
+        try { saved = localStorage.getItem('moba.backoffice.theme'); } catch (e) {}
+        var dark = saved === 'dark' || (saved !== 'light' && window.matchMedia('(prefers-color-scheme: dark)').matches);
+        document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+      })();
+    </script>
   </head>
   <body>
     <div id="root"></div>
