@@ -141,6 +141,23 @@ tr.clickable:hover td { background: var(--page); }
 .item-chip .rank { padding: 0 5px; border-radius: 4px; background: var(--gold-tint); color: var(--gold-text); font-weight: 600; }
 .item-chip .mod { color: var(--text-muted); }
 
+/* ---------- Heroes ---------- */
+.check { display: inline-flex; align-items: center; gap: 6px; color: var(--text-muted); cursor: pointer; }
+.check input { width: 16px; height: 16px; margin: 0; accent-color: var(--violet); }
+.sort-btn { display: inline-flex; align-items: center; gap: 3px; padding: 0; height: auto; border: 0; background: transparent; color: inherit; font-weight: inherit; white-space: nowrap; }
+.sort-btn:hover { background: transparent; color: var(--text); }
+.sort-btn.active { color: var(--violet); }
+.hero-table td { white-space: nowrap; }
+.winrate-cell { min-width: 150px; }
+.winrate { display: flex; align-items: center; gap: 8px; }
+.winrate .bar-track { flex: 1; position: relative; }
+.winrate span { width: 38px; text-align: right; }
+.bar-fill.faded { background: var(--lilac); opacity: 0.45; }
+.bar-mark { position: absolute; left: 50%; top: -2px; bottom: -2px; width: 1px; background: var(--text-faint); opacity: 0.6; }
+.few-note { font-size: 11px; margin-top: 2px; }
+.table-note { font-size: 12px; margin: 12px 0 0; }
+.card:has(.hero-table) { overflow-x: auto; }
+
 /* ---------- Login ---------- */
 .login-page { min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 16px; }
 .login-card { width: 100%; max-width: 360px; display: flex; flex-direction: column; gap: 14px; }
