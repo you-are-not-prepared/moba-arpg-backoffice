@@ -16,7 +16,7 @@ interface NavEntry {
 const NAV: NavEntry[] = [
   { to: '/', label: 'Overview', icon: IconLayoutDashboard },
   { to: '/players', label: 'Players', icon: IconUsers },
-  { to: '/matches', label: 'Matches', icon: IconSwords, soon: true },
+  { to: '/matches', label: 'Matches', icon: IconSwords },
   { to: '/heroes', label: 'Heroes', icon: IconMask, soon: true },
   { to: '/builds', label: 'Builds', icon: IconFlask, soon: true },
   { to: '/flagged', label: 'Flagged', icon: IconFlag, soon: true },

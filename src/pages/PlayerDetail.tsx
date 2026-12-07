@@ -1,4 +1,4 @@
-import { Link, useParams } from 'react-router';
+import { Link, useNavigate, useParams } from 'react-router';
 import { IconChevronRight } from '@tabler/icons-react';
 import { useApi } from '../api';
 import { Card, CheatsBadge, Loader, ResultBadge, SourceBadge, Tile } from '../components/common';
@@ -7,6 +7,7 @@ import type { AdminPlayerDetail } from '../types';
 
 export function PlayerDetail() {
   const { id } = useParams();
+  const navigate = useNavigate();
   const player = useApi<AdminPlayerDetail>(id ? `/admin/players/${id}` : null);
   const p = player.data;
 
@@ -57,7 +58,7 @@ export function PlayerDetail() {
               </div>
             </Card>
 
-            <Card title="Match history">
+            <Card title="Match history" action={<Link to={`/matches?accountId=${p.accountId}&status=all`}>All matches</Link>}>
               {p.recentMatches.length === 0 && <div className="empty">No finished matches yet.</div>}
               {p.recentMatches.length > 0 && (
                 <table>
@@ -66,7 +67,7 @@ export function PlayerDetail() {
                   </thead>
                   <tbody>
                     {p.recentMatches.map((m) => (
-                      <tr key={m.matchId}>
+                      <tr key={m.matchId} className="clickable" onClick={() => navigate(`/matches/${m.matchId}`)}>
                         <td><ResultBadge won={m.won} /></td>
                         <td>{heroName(m.heroId)} <span className="muted">· {m.mode}</span></td>
                         <td>{m.kills}/{m.deaths}/{m.assists}</td>

@@ -1,9 +1,10 @@
 import { useState } from 'react';
-import { Link } from 'react-router';
+import { Link, useNavigate } from 'react-router';
 import { useApi } from '../api';
 import { Card, CheatsBadge, Loader, SourceBadge, Tile } from '../components/common';
 import { formatDuration, formatNumber, formatPercent, heroName, timeAgo } from '../format';
 import type { AdminHeroes, AdminMatchRow, AdminOverview, MatchesPerDay, PageResponse } from '../types';
+import { PlayerList } from './Matches';
 
 const RANGES = [7, 30, 90] as const;
 
@@ -50,7 +51,7 @@ export function Overview() {
         </Card>
       </div>
 
-      <Card title="Recent matches">
+      <Card title="Recent matches" action={<Link to="/matches">All matches</Link>}>
         <Loader loading={recent.loading && !recent.data} error={recent.error} onRetry={recent.reload} />
         {recent.data && <RecentMatches matches={recent.data.items} />}
       </Card>
@@ -113,6 +114,7 @@ function HeroWinRates({ data }: { data: AdminHeroes }) {
 }
 
 function RecentMatches({ matches }: { matches: AdminMatchRow[] }) {
+  const navigate = useNavigate();
   if (matches.length === 0) return <div className="empty">No finished matches yet.</div>;
   return (
     <table>
@@ -120,27 +122,16 @@ function RecentMatches({ matches }: { matches: AdminMatchRow[] }) {
         <tr><th>When</th><th>Mode</th><th>Map</th><th>Players</th><th>Length</th><th>Source</th></tr>
       </thead>
       <tbody>
-        {matches.map((m) => {
-          const people = m.players.filter((p) => !p.isBot);
-          return (
-            <tr key={m.matchId}>
-              <td className="muted">{timeAgo(m.startedAt)}</td>
-              <td>{m.mode}</td>
-              <td>{m.mapLayout}</td>
-              <td>
-                {people.map((p, i) => (
-                  <span key={p.slot}>
-                    {i > 0 && ', '}
-                    {p.accountId ? <Link to={`/players/${p.accountId}`}>{p.username}</Link> : <span className="muted">guest</span>}
-                  </span>
-                ))}
-                {m.bots > 0 && <span className="muted">{people.length > 0 ? ' + ' : ''}{m.bots} bot{m.bots === 1 ? '' : 's'}</span>}
-              </td>
-              <td>{formatDuration(m.durationSeconds)}</td>
-              <td className="row"><SourceBadge source={m.source} />{m.cheatsUsed && <CheatsBadge />}</td>
-            </tr>
-          );
-        })}
+        {matches.map((m) => (
+          <tr key={m.matchId} className="clickable" onClick={() => navigate(`/matches/${m.matchId}`)}>
+            <td className="muted nowrap">{timeAgo(m.startedAt)}</td>
+            <td>{m.mode}</td>
+            <td>{m.mapLayout}</td>
+            <td><PlayerList match={m} /></td>
+            <td className="nowrap">{formatDuration(m.durationSeconds)}</td>
+            <td className="row"><SourceBadge source={m.source} />{m.cheatsUsed && <CheatsBadge />}</td>
+          </tr>
+        ))}
       </tbody>
     </table>
   );
