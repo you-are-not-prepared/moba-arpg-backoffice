@@ -2,7 +2,7 @@ import { IconArrowDown, IconArrowUp } from '@tabler/icons-react';
 import type { ReactNode } from 'react';
 import { useNavigate, useSearchParams } from 'react-router';
 import { useApi } from '../api';
-import { Card, Loader, Tile } from '../components/common';
+import { Card, Loader, Tile, WinRateCell } from '../components/common';
 import { formatNumber, formatPercent, heroName } from '../format';
 import type { AdminHeroes, AdminHeroStats } from '../types';
 
@@ -128,23 +128,13 @@ export function Heroes() {
                   </thead>
                   <tbody>
                     {rows.map((h) => {
-                      const few = h.picks < MIN_PICKS;
                       return (
                         <tr key={h.heroId} className="clickable" onClick={() => openMatches(h.heroId)}
                           title={`Open ${heroName(h.heroId)}'s matches`}>
                           <td><b>{heroName(h.heroId)}</b></td>
                           <td>{formatNumber(h.picks)}</td>
                           <td>{data.matches ? formatPercent(h.picks / data.matches) : '–'}</td>
-                          <td className="winrate-cell">
-                            <div className="winrate">
-                              <div className="bar-track">
-                                <div className={`bar-fill${few ? ' faded' : h === best ? ' gold' : ''}`} style={{ width: `${h.winRate * 100}%` }} />
-                                <i className="bar-mark" aria-hidden="true" />
-                              </div>
-                              <span className={few ? 'muted' : undefined}>{formatPercent(h.winRate)}</span>
-                            </div>
-                            {few && <div className="faint few-note">only {h.picks} pick{h.picks === 1 ? '' : 's'}</div>}
-                          </td>
+                          <WinRateCell rate={h.winRate} count={h.picks} min={MIN_PICKS} unit="pick" best={h === best} />
                           <td>{formatNumber(h.wins)}</td>
                           <td>{h.avgKills.toFixed(1)}</td>
                           <td>{h.avgDeaths.toFixed(1)}</td>

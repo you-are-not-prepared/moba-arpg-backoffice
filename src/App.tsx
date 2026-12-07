@@ -1,6 +1,7 @@
 import { BrowserRouter, Navigate, Outlet, Route, Routes } from 'react-router';
 import { AuthProvider, useAuth } from './auth';
 import { Layout } from './components/Layout';
+import { Builds } from './pages/Builds';
 import { ComingSoon } from './pages/ComingSoon';
 import { Heroes } from './pages/Heroes';
 import { Login } from './pages/Login';
@@ -31,7 +32,7 @@ export function App() {
               <Route path="matches" element={<Matches />} />
               <Route path="matches/:id" element={<MatchDetail />} />
               <Route path="heroes" element={<Heroes />} />
-              <Route path="builds" element={<ComingSoon title="Builds" />} />
+              <Route path="builds" element={<Builds />} />
               <Route path="flagged" element={<ComingSoon title="Flagged" />} />
               <Route path="servers" element={<ComingSoon title="Servers" />} />
               <Route path="*" element={<Navigate to="/" replace />} />
