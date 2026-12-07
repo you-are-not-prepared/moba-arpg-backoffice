@@ -52,7 +52,8 @@ Every issue gets its own post in the Discord forum, and its PRs post updates the
 2. Commit as often as you like and push your branch. **Start every commit message with the issue number:** `#5 Add the matches page`. Every task needs an issue, so if there isn't one yet, create it first.
 3. Before opening a PR, merge the latest `dev` into your branch, and check that `npm run build` passes (it type-checks too).
 4. Open a PR into `dev`. **Start its title with the issue number too** (`#5 Add the matches page`): the squash commit on `dev` takes its message from the title. In the description, say what changed and how you tested it, with a screenshot for visible changes. Don't write `Closes #5`: it does nothing in a PR into `dev`.
-5. A maintainer reviews it. Once it's approved, it is **squash merged**: the whole branch becomes one commit on `dev`. The branch is then deleted, and the issue moves to **Ready for QA**.
+5. An AI agent (Claude, through the **Claude review** workflow) reviews it first and leaves inline comments and a summary. It checks correctness and the rules in [REVIEW.md](REVIEW.md), and it never approves. It reviews once, when the PR is opened or marked ready, so push your fixes and comment `@claude review` if you want another pass (this only works once the workflow is on `main`, because GitHub runs comment-triggered workflows from there). Its comments are advice: fix the real problems and reply to the rest.
+6. A maintainer reviews it. Once it's approved, it is **squash merged**: the whole branch becomes one commit on `dev`. The branch is then deleted, and the issue moves to **Ready for QA**.
 
 ### Releases
 
