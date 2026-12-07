@@ -39,3 +39,10 @@ export const heroName = (id: string): string =>
   id.split('_').map((w) => w.charAt(0).toUpperCase() + w.slice(1)).join(' ');
 
 export const initials = (name: string): string => name.replace(/[^A-Za-z0-9]/g, '').slice(0, 2).toUpperCase() || '?';
+
+// "IronBlade" -> "Iron Blade", "Spell_Fireball" -> "Fireball", "Mod_Volley" -> "Volley".
+export const itemName = (id: string): string =>
+  id.replace(/^(Spell|Mod|Item)_/, '').replace(/_/g, ' ').replace(/([a-z])([A-Z])/g, '$1 $2');
+
+export const formatDateTime = (iso: string): string =>
+  new Date(iso).toLocaleString(undefined, { day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' });
