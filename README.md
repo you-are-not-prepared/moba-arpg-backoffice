@@ -2,7 +2,7 @@
 
 The backoffice for the MOBA ARPG: a web app for admins to see players, matches, heroes, builds and flagged matches. It reads everything from the backend's admin endpoints ([you-are-not-prepared/moba-arpg-backend](https://github.com/you-are-not-prepared/moba-arpg-backend)).
 
-React + TypeScript, built with Vite. The look is the light design in the project palette ([icolorpalette.com/p/11395](https://icolorpalette.com/p/11395)); the colours live at the top of `src/styles.css`.
+React + TypeScript, built with Vite. The look uses the project palette ([icolorpalette.com/p/11395](https://icolorpalette.com/p/11395)) in a light and a dark theme; the colours of both live at the top of `src/styles.css`.
 
 ## Pages
 
@@ -11,7 +11,14 @@ React + TypeScript, built with Vite. The look is the light design in the project
 | Overview | Players, matches, active players and average match length; matches per day (PvP and PvE); hero win rates; the latest matches |
 | Players | Every account, with search and sorting |
 | Player | One account: level, MMR, stats, most played heroes, active sessions and the last 20 matches |
-| Matches, Heroes, Builds, Flagged, Servers | Coming in later versions |
+| Matches | Every match with filters (mode, map, hero, source, cheats, status), and a page per match with both teams' numbers and builds |
+| Heroes | Each hero's picks, pick rate, win rate and averages, sortable, with range, mode and bots filters |
+| Builds | How often items, spells and mods end up in final builds and their win rates, with range, mode and hero filters |
+| Flagged, Servers | Coming in later versions |
+
+## Light and dark theme
+
+The switch under the username in the sidebar picks **System** (the default, follows the operating system's setting), **Light** or **Dark**. The choice is saved in this browser's local storage (`moba.backoffice.theme`). A small script in `index.html` applies it before the page draws, so dark mode doesn't flash white; `src/theme.ts` takes over once the app runs.
 
 ## Running it
 
@@ -61,7 +68,8 @@ src/
   auth.tsx          login, logout, checking the saved session
   types.ts          the backend's JSON shapes (keep in step with its AdminContracts.cs)
   format.ts         numbers, dates, durations, hero names
-  styles.css        palette and all styles
+  styles.css        palette (light and dark) and all styles
+  theme.ts          the System / Light / Dark choice
   components/       Layout (sidebar) and small shared pieces
   pages/            one file per page
 ```
