@@ -18,7 +18,7 @@ React + TypeScript, built with Vite. The look uses the project palette ([icolorp
 
 ## Light and dark theme
 
-The switch under the username in the sidebar picks **System** (the default, follows the operating system's setting), **Light** or **Dark**. The choice is saved in this browser's local storage (`moba.backoffice.theme`). A small script in `index.html` applies it before the page draws, so dark mode doesn't flash white; `src/theme.ts` takes over once the app runs.
+The switch under the username in the sidebar picks **System** (the default, follows the operating system's setting), **Light** or **Dark**. The choice is saved in this browser's local storage (`moba.backoffice.theme`). A small script in `index.html` applies it before the page draws, so dark mode doesn't flash white; `src/theme.ts` takes over once the app runs, on every page including the login page.
 
 ## Running it
 

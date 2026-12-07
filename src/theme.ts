@@ -1,11 +1,11 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useSyncExternalStore } from 'react';
 
 // The theme the user picked. "system" follows the operating system's setting.
 export type ThemeChoice = 'system' | 'light' | 'dark';
 
 // index.html reads the same key before the first paint, so keep the two in step.
 const THEME_KEY = 'moba.backoffice.theme';
-const DARK_QUERY = '(prefers-color-scheme: dark)';
+const darkQuery = window.matchMedia('(prefers-color-scheme: dark)');
 
 function readChoice(): ThemeChoice {
   try {
@@ -15,36 +15,39 @@ function readChoice(): ThemeChoice {
   return 'system';
 }
 
-function saveChoice(choice: ThemeChoice) {
+// One choice for the whole app, so every page (the login page too) follows it.
+let current: ThemeChoice = readChoice();
+const listeners = new Set<() => void>();
+
+function apply() {
+  const dark = current === 'dark' || (current === 'system' && darkQuery.matches);
+  document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+}
+
+export function setTheme(choice: ThemeChoice) {
   try {
     if (choice === 'system') localStorage.removeItem(THEME_KEY);
     else localStorage.setItem(THEME_KEY, choice);
   } catch { /* storage blocked: the choice lasts until reload */ }
+  current = choice;
+  apply();
+  listeners.forEach((listener) => listener());
 }
 
-function apply(choice: ThemeChoice) {
-  const dark = choice === 'dark' || (choice === 'system' && window.matchMedia(DARK_QUERY).matches);
-  document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+function subscribe(listener: () => void) {
+  listeners.add(listener);
+  return () => listeners.delete(listener);
 }
 
-// The current choice and a setter. Applies the theme to <html>, and while the
-// choice is "system", follows the operating system when its setting changes.
+// Runs once when the app loads (main.tsx imports this module): apply the choice,
+// and follow the operating system's setting while the choice is "system".
+apply();
+darkQuery.addEventListener('change', () => {
+  if (current === 'system') apply();
+});
+
+// The current choice and a setter, for the theme switch.
 export function useTheme(): [ThemeChoice, (choice: ThemeChoice) => void] {
-  const [choice, setChoiceState] = useState<ThemeChoice>(readChoice);
-
-  useEffect(() => {
-    apply(choice);
-    if (choice !== 'system') return;
-    const media = window.matchMedia(DARK_QUERY);
-    const onChange = () => apply('system');
-    media.addEventListener('change', onChange);
-    return () => media.removeEventListener('change', onChange);
-  }, [choice]);
-
-  const setChoice = useCallback((next: ThemeChoice) => {
-    saveChoice(next);
-    setChoiceState(next);
-  }, []);
-
-  return [choice, setChoice];
+  const choice = useSyncExternalStore(subscribe, () => current);
+  return [choice, setTheme];
 }

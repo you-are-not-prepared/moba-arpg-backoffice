@@ -219,9 +219,8 @@ tr.clickable:hover td { background: var(--page); }
   .nav-item { padding: 7px 10px; border-left: 0; border-bottom: 3px solid transparent; border-radius: 6px 6px 0 0; }
   .nav-item.active { border-bottom-color: var(--gold); }
   .nav-soon { display: none; }
-  .sidebar-footer { margin: 0 0 0 auto; padding: 0; border: 0; }
+  .sidebar-footer { margin: 0 0 0 auto; padding: 0; border: 0; display: flex; align-items: center; gap: 8px; }
   .sidebar-footer .logged-in { display: none; }
-  .sidebar-footer { display: flex; align-items: center; gap: 8px; }
   .sidebar-footer button { margin: 0; width: auto; }
   .theme-switch { margin: 0; }
   .sidebar-footer .theme-switch button { width: 28px; flex: none; }
