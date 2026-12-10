@@ -9,18 +9,22 @@ An admin web app that reads the backend's `/admin/*` endpoints. Stack: React 19.
 
 ## Running it
 
-1. **Node in Git Bash:** Node.js is installed under `C:\Program Files\nodejs` but isn't on Git Bash's PATH. Start every shell command with:
+The paths below are the maintainer's Windows setup (the repos side by side in `C:\Project MOBA`, Git Bash, the browser pane of the Claude desktop app). On another machine, keep the same ports and adapt the paths.
+
+1. **Node 24 or newer.** On Windows the installer puts it in `C:\Program Files\nodejs`, which Git Bash may not have on its PATH. If `node` isn't found, start each shell command with:
    ```bash
    export PATH="/c/Program Files/nodejs:$PATH"
    ```
 2. **The backend** on http://localhost:8080: `curl -s localhost:8080/health` → `{"status":"ok"...}`. If it's down: Docker Desktop must be running ("failed to connect to the docker API" means it isn't; ask the user to start it), then `docker compose up -d` in `../moba-arpg-backend` (from Git Bash; `.\moba start` from PowerShell). If the change needs new backend code, rebuild it: `docker compose up -d --build api`.
-3. **The dev server** on http://localhost:5173: start it with the browser pane, `preview_start {name: "backoffice"}`. The configuration is `C:\Project MOBA\.claude\launch.json` (the pane only reads that file, not one in this repo). Don't run `npm run dev` through the shell.
+3. **The dev server** on http://localhost:5173:
+   - **Browser pane:** `preview_start {name: "backoffice"}`. The pane reads `.claude/launch.json` in the session's folder. The maintainer's `C:\Project MOBA\.claude\launch.json` has a `backoffice` entry (node + `node_modules/vite/bin/vite.js` + this folder, absolute paths with forward slashes, port 5173). If the session's folder has no such entry, add one in that file (it isn't part of this repo).
+   - **Without the pane:** `npm run dev -- --port 5173 --strictPort` as a background command, then open http://localhost:5173 in whatever browser the session can drive.
    - The port must stay **5173**: it's the only origin the backend allows (`Backoffice:Origins`). On another port every call fails with a CORS error.
    - `npm install` first if `node_modules` is missing or `package.json` changed.
 
 ## Logging in without touching the user's account
 
-The user's own account is `mobatest` (an admin). Never log in as it, never use **Log out** while it's the session in the pane (that ends the session on the backend), and never change its data.
+The developer's own account (on the maintainer's machine: `mobatest`, an admin) stays out of tests. Never log in as it, never use **Log out** while it's the session in the pane (that ends the session on the backend), and never change its data.
 
 The browser pane keeps `localStorage` between sessions, so the user may already be logged in there (`moba.backoffice.token`). Before logging in as a tester, set that token aside, and put it back afterwards:
 
@@ -41,19 +45,20 @@ docker exec -i moba-db-1 psql -U moba -d moba -c "UPDATE accounts SET is_admin =
 
 (`.\moba admin <name>` does the same from PowerShell, but `moba.ps1` is blocked by the execution policy when started from Git Bash.) Log in on the page with those details, or call the API directly: `curl -s -X POST localhost:8080/auth/login -H "Content-Type: application/json" -d '{"login":"tester_bo","password":"Testpass123!"}'` (the answer's `token` goes in `Authorization: Bearer`).
 
-**Afterwards (always):** put the user's token back (above), then delete the tester with its sessions and profile:
+**Afterwards (always):** put the user's token back (above), then delete **only the tester this test created** (another session may be running its own `tester_*` accounts), with any matches, sessions and profile it has. This is the same SQL as the game repo's `tester_delete`:
 
 ```bash
-docker exec -i moba-db-1 psql -U moba -d moba -v ON_ERROR_STOP=1 <<'SQL'
+docker exec -i moba-db-1 psql -U moba -d moba -v ON_ERROR_STOP=1 -v name=tester_bo <<'SQL'
 BEGIN;
-DELETE FROM sessions WHERE account_id IN (SELECT id FROM accounts WHERE username LIKE 'tester\_%');
-DELETE FROM player_profiles WHERE account_id IN (SELECT id FROM accounts WHERE username LIKE 'tester\_%');
-DELETE FROM accounts WHERE username LIKE 'tester\_%';
+DELETE FROM matches WHERE id IN (SELECT mp.match_id FROM match_players mp JOIN accounts a ON a.id = mp.account_id WHERE a.username = :'name');
+DELETE FROM sessions WHERE account_id IN (SELECT id FROM accounts WHERE username = :'name');
+DELETE FROM player_profiles WHERE account_id IN (SELECT id FROM accounts WHERE username = :'name');
+DELETE FROM accounts WHERE username = :'name';
 COMMIT;
 SQL
 ```
 
-The backoffice only reads, so tests normally create no matches. If a test needs matches, create them with the game's pvp-e2e-test flow and delete them with `tester_delete`. The local DB holds 32 real matches (as of 2026-12-07): leave them alone.
+The backoffice only reads, so tests normally create no matches. If a test needs matches, create them with the game's pvp-e2e-test flow; the SQL above removes them with the tester. The local DB holds 32 real matches (as of 2026-12-07): leave them alone.
 
 ## Code map
 
