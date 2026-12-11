@@ -203,6 +203,17 @@ export interface AdminMatchDetail {
   createdById: string | null;
   createdBy: string | null;
   players: AdminMatchPlayer[];
+  // Map objectives taken, in order. Empty for matches recorded before objectives were.
+  objectives: ObjectiveTake[];
+}
+
+// `objective` is the game's id ("juggernaut", "shrine_ember", "shard_might"); `slot` the hero who took it, -1 for
+// the whole team (a shrine, or a monster finished off by a creep or tower).
+export interface ObjectiveTake {
+  objective: string;
+  team: string;
+  slot: number;
+  atSeconds: number;
 }
 
 // GET /admin/builds: final builds of players (not bots) in finished matches without cheats.

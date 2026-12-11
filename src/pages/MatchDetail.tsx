@@ -2,8 +2,8 @@ import { Link, useParams } from 'react-router';
 import { IconChevronRight, IconCrown } from '@tabler/icons-react';
 import { useApi } from '../api';
 import { Card, CheatsBadge, Loader, SourceBadge, Tile } from '../components/common';
-import { formatDateTime, formatDuration, formatNumber, heroName, itemName, kda } from '../format';
-import type { AdminMatchDetail, AdminMatchPlayer, PlayerBuild } from '../types';
+import { formatClock, formatDateTime, formatDuration, formatNumber, heroName, itemName, kda, objectiveName } from '../format';
+import type { AdminMatchDetail, AdminMatchPlayer, ObjectiveTake, PlayerBuild } from '../types';
 import { TeamName } from './Matches';
 
 const SPELL_KEYS = ['Q', 'W', 'E', 'R'];
@@ -63,9 +63,39 @@ export function MatchDetail() {
               </Card>
             );
           })}
+
+          {m.objectives.length > 0 && (
+            <Card title="Objectives">
+              <ObjectivesTable takes={m.objectives} players={m.players} />
+            </Card>
+          )}
         </>
       )}
     </>
+  );
+}
+
+// Map objectives taken (game#51), in match order.
+function ObjectivesTable({ takes, players }: { takes: ObjectiveTake[]; players: AdminMatchPlayer[] }) {
+  return (
+    <table>
+      <thead>
+        <tr><th>Time</th><th>Objective</th><th>Team</th><th>Taken by</th></tr>
+      </thead>
+      <tbody>
+        {takes.map((t, i) => {
+          const by = t.slot >= 0 ? players.find((p) => p.slot === t.slot) : undefined;
+          return (
+            <tr key={i}>
+              <td>{formatClock(t.atSeconds)}</td>
+              <td><strong>{objectiveName(t.objective)}</strong></td>
+              <td><TeamName team={t.team} /></td>
+              <td>{by ? heroName(by.heroId) : <span className="muted">The team</span>}</td>
+            </tr>
+          );
+        })}
+      </tbody>
+    </table>
   );
 }
 
