@@ -203,8 +203,9 @@ export interface AdminMatchDetail {
   createdById: string | null;
   createdBy: string | null;
   players: AdminMatchPlayer[];
-  // Map objectives taken, in order. Empty for matches recorded before objectives were.
-  objectives: ObjectiveTake[];
+  // Map objectives taken, in order. Empty for matches recorded before objectives were; missing from a backend
+  // without them.
+  objectives?: ObjectiveTake[];
 }
 
 // `objective` is the game's id ("juggernaut", "shrine_ember", "shard_might"); `slot` the hero who took it, -1 for

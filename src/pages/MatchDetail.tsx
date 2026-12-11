@@ -64,7 +64,7 @@ export function MatchDetail() {
             );
           })}
 
-          {m.objectives.length > 0 && (
+          {m.objectives && m.objectives.length > 0 && (
             <Card title="Objectives">
               <ObjectivesTable takes={m.objectives} players={m.players} />
             </Card>
