@@ -14,6 +14,19 @@ export function formatDuration(seconds: number): string {
   return m > 0 ? `${m}m ${s}s` : `${s}s`;
 }
 
+// 412 -> "6:52" (a moment in a match).
+export function formatClock(seconds: number): string {
+  return `${Math.floor(seconds / 60)}:${String(Math.floor(seconds % 60)).padStart(2, '0')}`;
+}
+
+// Map objective ids from the game: "juggernaut" -> "Juggernaut", "shrine_ember" -> "Ember Shrine",
+// "shard_might" -> "Might Shard".
+export function objectiveName(id: string): string {
+  const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
+  const parts = id.split('_');
+  return parts.length === 2 ? `${cap(parts[1])} ${cap(parts[0])}` : cap(id);
+}
+
 // "just now", "5 min ago", "3 hours ago", "Yesterday", "4 days ago", then a date.
 export function timeAgo(iso: string | null): string {
   if (!iso) return 'Never';
