@@ -11,7 +11,7 @@ React + TypeScript, built with Vite. The look uses the project palette ([icolorp
 | Overview | Players, matches, active players and average match length; matches per day (PvP and PvE); hero win rates; the latest matches |
 | Players | Every account, with search and sorting |
 | Player | One account: level, MMR, stats, most played heroes, active sessions and the last 20 matches |
-| Matches | Every match with filters (mode, map, hero, source, cheats, status), and a page per match with both teams' numbers and builds |
+| Matches | Every match with filters (mode, map, hero, source, cheats, status), and a page per match with both teams' numbers and builds, and the map objectives taken (time, objective, team, who) |
 | Heroes | Each hero's picks, pick rate, win rate and averages, sortable, with range, mode and bots filters |
 | Builds | How often items, spells and mods end up in final builds and their win rates, with range, mode and hero filters |
 | Flagged, Servers | Coming in later versions |
