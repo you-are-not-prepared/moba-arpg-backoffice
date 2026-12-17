@@ -8,7 +8,7 @@ import type { AdminHeroes, AdminMatchRow, PageResponse } from '../types';
 
 const PAGE_SIZE = 25;
 // Map layouts the game has today (MatchEndpoints only accepts lowercase ids, so new ones show up as they're added here).
-const MAPS = ['classic', 'zones', 'delve', 'breach', 'tidewater', 'skyreach', 'frontier', 'gloamwood'];
+const MAPS = ['classic', 'zones', 'delve', 'breach', 'tidewater', 'skyreach', 'frontier', 'gloamwood', 'ironpass', 'clockwork'];
 
 // Filters live in the URL (?mode=PvP&hero=thessa&page=2), so a filtered list can be reloaded or shared.
 const FILTERS = ['mode', 'map', 'hero', 'source', 'cheats', 'status', 'accountId'] as const;
